@@ -28,6 +28,11 @@ A socket mock framework
 For all kinds of socket *animals*, web clients included, with gevent, asyncio,
 and SSL support.
 
+Mocket helps test clients that communicate over sockets. Use its ready-made
+HTTP/HTTPS mock or build mocks for custom protocols with its low-level API.
+The small Redis example demonstrates that protocol extensibility; it is not
+intended as a general-purpose Redis mock.
+
 Installation
 ============
 
