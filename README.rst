@@ -28,13 +28,6 @@ A socket mock framework
 For all kinds of socket *animals*, web clients included, with gevent, asyncio,
 and SSL support.
 
-Mocket is a Python framework for testing clients that communicate over sockets.
-Use it as a low-level framework to build protocol mocks, or use its ready-made
-HTTP/HTTPS mock. The small Redis example demonstrates how Mocket can mock a
-binary socket protocol; it is not intended as a general-purpose Redis mock.
-Mocket works by patching Python's ``socket`` and ``ssl`` modules while a test
-or context is active.
-
 Installation
 ============
 
