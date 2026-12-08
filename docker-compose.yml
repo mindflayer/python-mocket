@@ -3,9 +3,6 @@ services:
     container_name: proxy
     image: shroomlife/docker-https-proxy:latest
     hostname: "httpbin.local"
-    ports:
-      - "80:80"
-      - "443:443"
   httpbin:
     container_name: httpbin.local.proxy
     image: kennethreitz/httpbin:latest
