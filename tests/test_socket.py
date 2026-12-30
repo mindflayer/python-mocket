@@ -419,3 +419,37 @@ def test_mirror_buffer_to_pipe_writes_data():
     Mocket._socket_pairs.pop(addr, None)
 
     assert pipe_bytes == response
+
+
+def test_mock_create_connection_preserves_zero_timeout():
+    """mock_create_connection must apply timeout=0.0 (non-blocking mode)."""
+    from mocket.socket import mock_create_connection
+
+    with Mocketizer():
+        s = mock_create_connection(("localhost", 9009), timeout=0.0)
+        assert s.gettimeout() == 0.0
+        assert not s.getblocking()
+        s.close()
+
+
+@mocketize
+def test_repeated_fileno_does_not_duplicate_partial_read_data():
+    """Calling fileno() repeatedly during partial reads must not duplicate pipe data."""
+    addr = ("localhost", 9010)
+    Mocket.register(MocketEntry(addr, [b"hello world"]))
+
+    s = MocketSocket()
+    s.connect(addr)
+    s.sendall(b"GET /")
+
+    s.fileno()
+    s.fileno()
+    chunk1 = s.recv(5)
+    s.fileno()
+    chunk2 = s.recv(6)
+    with pytest.raises(BlockingIOError):
+        s.recv(100)
+
+    s.close()
+    assert chunk1 == b"hello"
+    assert chunk2 == b" world"

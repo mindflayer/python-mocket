@@ -43,7 +43,7 @@ def mock_create_connection(
         MocketSocket instance
     """
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP)
-    if timeout:
+    if timeout is not None:
         s.settimeout(timeout)
     s.connect(address)
     return s
@@ -327,9 +327,11 @@ class MocketSocket:
         if not w_fd:
             return
 
+        self._clear_readable_pipe()
         unread = self.io.getvalue()[self.io.tell() :]
         if unread:
-            os.write(w_fd, unread)
+            with contextlib.suppress(BlockingIOError):
+                os.write(w_fd, unread)
 
     def _sync_readable_pipe(self) -> None:
         """Keep the readiness pipe in sync with the unread buffer size.
